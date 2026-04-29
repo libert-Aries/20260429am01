@@ -54,7 +54,7 @@ CREATE TABLE drug_info (
     dosage_form VARCHAR(50) COMMENT '剂型',
     price DECIMAL(10,2) COMMENT '单价',
     description TEXT COMMENT '药品描述',
-    usage TEXT COMMENT '用法用量',
+    drug_usage TEXT COMMENT '用法用量',
     contraindication TEXT COMMENT '禁忌',
     storage_condition VARCHAR(200) COMMENT '存储条件',
     status TINYINT DEFAULT 1 COMMENT '状态：1-正常，0-禁用',
