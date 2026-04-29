@@ -38,7 +38,7 @@ public class DrugInfo {
 
     private String description;
 
-    private String usage;
+    private String drugUsage;
 
     private String contraindication;
 
