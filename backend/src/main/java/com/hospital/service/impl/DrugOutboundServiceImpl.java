@@ -170,12 +170,21 @@ public class DrugOutboundServiceImpl extends ServiceImpl<DrugOutboundMapper, Dru
         }
 
         if (outbound.getOutboundType() != null) {
-            String typeName = switch (outbound.getOutboundType()) {
-                case 1 -> "领用";
-                case 2 -> "退货";
-                case 3 -> "报废";
-                default -> "未知";
-            };
+            String typeName;
+            switch (outbound.getOutboundType()) {
+                case 1:
+                    typeName = "领用";
+                    break;
+                case 2:
+                    typeName = "退货";
+                    break;
+                case 3:
+                    typeName = "报废";
+                    break;
+                default:
+                    typeName = "未知";
+                    break;
+            }
             outbound.setOutboundTypeName(typeName);
         }
     }
