@@ -268,13 +268,24 @@ public class DrugDeliveryServiceImpl extends ServiceImpl<DrugDeliveryMapper, Dru
         }
 
         if (delivery.getStatus() != null) {
-            String statusName = switch (delivery.getStatus()) {
-                case 0 -> "待配送";
-                case 1 -> "配送中";
-                case 2 -> "已接收";
-                case 3 -> "已取消";
-                default -> "未知";
-            };
+            String statusName;
+            switch (delivery.getStatus()) {
+                case 0:
+                    statusName = "待配送";
+                    break;
+                case 1:
+                    statusName = "配送中";
+                    break;
+                case 2:
+                    statusName = "已接收";
+                    break;
+                case 3:
+                    statusName = "已取消";
+                    break;
+                default:
+                    statusName = "未知";
+                    break;
+            }
             delivery.setStatusName(statusName);
         }
     }
